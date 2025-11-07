@@ -1,0 +1,571 @@
+/* 响应式断点样式 - 全局样式 */
+
+/* 
+ * 断点定义:
+ * - 移动端: <= 768px (单列或双列布局)
+ * - 平板: 769px - 1024px (三列布局)
+ * - 桌面: >= 1025px (四列布局)
+ */
+
+/* ==================== 桌面端 (默认) ==================== */
+/* 四列布局 */
+.responsive-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.responsive-col-4 {
+    grid-column: span 1;
+}
+
+/* ==================== 平板端 ==================== */
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    /* 三列布局 */
+    .responsive-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+
+    /* 统计卡片 - 三列布局 */
+    .stats-row .el-col {
+        width: 33.33% !important;
+        flex: 0 0 33.33%;
+        max-width: 33.33%;
+    }
+
+    /* 商品卡片 - 三列布局 */
+    .product-list .el-col {
+        width: 33.33% !important;
+        flex: 0 0 33.33%;
+        max-width: 33.33%;
+    }
+
+    /* 表单项调整 */
+    .search-form .el-form-item {
+        margin-right: 10px;
+    }
+
+    /* 对话框宽度调整 */
+    .el-dialog {
+        width: 90% !important;
+        max-width: 700px;
+    }
+
+    /* 图表容器 */
+    .chart-card {
+        margin-bottom: 16px;
+    }
+
+    /* 购物车项目 */
+    .cart-item {
+        gap: 16px;
+    }
+
+    /* 订单卡片 */
+    .order-card {
+        margin-bottom: 16px;
+    }
+}
+
+/* ==================== 移动端 ==================== */
+@media (max-width: 768px) {
+
+    /* 双列布局 (商品列表等) */
+    .responsive-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    /* 单列布局 (表单、详情等) */
+    .responsive-grid-single {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    /* 统计卡片 - 双列布局 */
+    .stats-row {
+        margin-bottom: 12px;
+    }
+
+    .stats-row .el-col {
+        width: 50% !important;
+        flex: 0 0 50%;
+        max-width: 50%;
+        margin-bottom: 12px;
+    }
+
+    /* 商品卡片 - 双列布局 */
+    .product-list {
+        margin-bottom: 12px;
+    }
+
+    .product-list .el-col {
+        width: 50% !important;
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+
+    /* 容器内边距调整 */
+    .shop-container,
+    .products-container,
+    .dashboard-container,
+    .shopping-cart-container,
+    .customer-orders-container {
+        padding: 12px;
+    }
+
+    /* 页面标题 */
+    .page-title,
+    .page-header-card h2,
+    .cart-header h2 {
+        font-size: 20px;
+    }
+
+    /* 搜索表单 - 单列布局 */
+    .search-form,
+    .filter-form {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .search-form .el-form-item,
+    .filter-form .el-form-item {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 8px;
+    }
+
+    .search-form .el-form-item .el-input,
+    .search-form .el-form-item .el-select,
+    .filter-form .el-form-item .el-input,
+    .filter-form .el-form-item .el-select {
+        width: 100%;
+    }
+
+    /* 按钮组 */
+    .search-form .el-form-item:last-child,
+    .filter-form .el-form-item:last-child {
+        display: flex;
+        gap: 8px;
+    }
+
+    .search-form .el-form-item:last-child .el-button,
+    .filter-form .el-form-item:last-child .el-button {
+        flex: 1;
+    }
+
+    /* 卡片间距 */
+    .search-card,
+    .filter-card,
+    .table-card,
+    .chart-card {
+        margin-bottom: 12px;
+    }
+
+    /* 对话框 */
+    .el-dialog {
+        width: 95% !important;
+        margin: 0 auto;
+    }
+
+    .el-dialog__body {
+        padding: 15px;
+    }
+
+    /* 表格 */
+    .el-table {
+        font-size: 12px;
+    }
+
+    .el-table th,
+    .el-table td {
+        padding: 8px 0;
+    }
+
+    /* 分页 */
+    .pagination-container {
+        margin-top: 12px;
+    }
+
+    .el-pagination {
+        justify-content: center;
+    }
+
+    .el-pagination .el-pagination__sizes {
+        display: none;
+    }
+
+    /* 商品卡片内容 */
+    .product-card {
+        margin-bottom: 12px;
+    }
+
+    .product-image {
+        height: 150px;
+    }
+
+    .product-info {
+        padding: 10px;
+    }
+
+    .product-name {
+        font-size: 14px;
+    }
+
+    .product-brand,
+    .product-category {
+        font-size: 12px;
+    }
+
+    .price {
+        font-size: 16px;
+    }
+
+    .product-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .product-actions .el-input-number {
+        width: 100%;
+    }
+
+    .product-actions .el-button {
+        width: 100%;
+    }
+
+    /* 购物车 */
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .item-image {
+        align-self: center;
+    }
+
+    .product-image {
+        width: 100px;
+        height: 100px;
+    }
+
+    .item-info {
+        width: 100%;
+    }
+
+    .item-name {
+        font-size: 16px;
+    }
+
+    .item-quantity,
+    .item-subtotal {
+        flex-direction: row;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .item-actions {
+        width: 100%;
+    }
+
+    .item-actions button {
+        width: 100%;
+    }
+
+    .cart-footer {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .cart-actions {
+        width: 100%;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .cart-actions .el-button {
+        width: 100%;
+    }
+
+    .cart-summary {
+        width: 100%;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .total-info {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .total-price {
+        font-size: 24px;
+    }
+
+    .cart-summary .el-button {
+        width: 100%;
+    }
+
+    /* 订单列表 */
+    .order-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .order-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .item-details {
+        width: 100%;
+    }
+
+    .item-subtotal {
+        width: 100%;
+        text-align: left;
+    }
+
+    .order-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .order-summary {
+        width: 100%;
+    }
+
+    .order-actions {
+        width: 100%;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .order-actions .el-button {
+        width: 100%;
+    }
+
+    /* 仪表盘 */
+    .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .card-header .el-date-picker {
+        width: 100%;
+    }
+
+    /* 表单 */
+    .el-form-item__label {
+        width: 100% !important;
+        text-align: left;
+        padding-bottom: 5px;
+    }
+
+    .el-form-item__content {
+        margin-left: 0 !important;
+    }
+
+    /* 描述列表 */
+    .el-descriptions {
+        font-size: 12px;
+    }
+
+    /* 对话框底部 */
+    .dialog-footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .dialog-footer .el-button {
+        width: 100%;
+        margin: 0;
+    }
+
+    /* 结算对话框 */
+    .order-summary {
+        padding: 15px;
+    }
+
+    .order-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .order-item .item-quantity {
+        margin: 0;
+    }
+
+    .order-total {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 5px;
+    }
+
+    .total-amount {
+        font-size: 20px;
+    }
+
+    /* 图片预览 */
+    .preview-image {
+        max-height: 150px;
+    }
+
+    /* 页面头部 */
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .page-header .el-button {
+        width: 100%;
+    }
+}
+
+/* ==================== 超小屏幕 (手机竖屏) ==================== */
+@media (max-width: 480px) {
+
+    /* 单列布局 */
+    .responsive-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    /* 统计卡片 - 单列布局 */
+    .stats-row .el-col {
+        width: 100% !important;
+        flex: 0 0 100%;
+        max-width: 100%;
+        margin-bottom: 10px;
+    }
+
+    /* 商品卡片 - 单列布局 */
+    .product-list .el-col {
+        width: 100% !important;
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    /* 容器内边距 */
+    .shop-container,
+    .products-container,
+    .dashboard-container,
+    .shopping-cart-container,
+    .customer-orders-container {
+        padding: 10px;
+    }
+
+    /* 卡片内边距 */
+    .el-card__body {
+        padding: 12px;
+    }
+
+    /* 字体大小调整 */
+    .page-title,
+    .page-header-card h2,
+    .cart-header h2 {
+        font-size: 18px;
+    }
+
+    .product-name,
+    .item-name {
+        font-size: 14px;
+    }
+
+    .price,
+    .item-price {
+        font-size: 14px;
+    }
+
+    .total-price {
+        font-size: 20px;
+    }
+
+    /* 按钮尺寸 */
+    .el-button {
+        padding: 10px 15px;
+    }
+
+    /* 输入框 */
+    .el-input__inner {
+        height: 36px;
+        line-height: 36px;
+    }
+
+    /* 图片尺寸 */
+    .product-image {
+        height: 120px;
+    }
+
+    .cart-item .product-image {
+        width: 80px;
+        height: 80px;
+    }
+
+    .order-item .product-image {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* ==================== 触摸设备优化 ==================== */
+@media (hover: none) and (pointer: coarse) {
+
+    /* 增加可点击区域 */
+    .el-button {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    /* 增加表单控件尺寸 */
+    .el-input__inner,
+    .el-select .el-input__inner,
+    .el-textarea__inner {
+        font-size: 16px;
+        /* 防止iOS自动缩放 */
+    }
+
+    /* 增加链接和按钮的点击区域 */
+    a,
+    button {
+        min-height: 44px;
+        min-width: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+/* ==================== 打印样式 ==================== */
+@media print {
+
+    /* 隐藏不需要打印的元素 */
+    .search-card,
+    .filter-card,
+    .pagination-container,
+    .el-button,
+    .order-actions,
+    .cart-actions {
+        display: none !important;
+    }
+
+    /* 调整打印布局 */
+    .order-card,
+    .cart-item-card {
+        page-break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+}
