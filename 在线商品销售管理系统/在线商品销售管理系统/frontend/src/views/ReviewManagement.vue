@@ -12,12 +12,12 @@
         </el-form-item>
         <el-form-item label="评分">
           <el-select v-model="filterForm.评分" placeholder="请选择评分" clearable>
-            <el-option label="全部" value=""></el-option>
-            <el-option label="5星" value="5"></el-option>
-            <el-option label="4星" value="4"></el-option>
-            <el-option label="3星" value="3"></el-option>
-            <el-option label="2星" value="2"></el-option>
-            <el-option label="1星" value="1"></el-option>
+            <el-option label="全部" :value="null"></el-option>
+            <el-option label="5星" :value="5"></el-option>
+            <el-option label="4星" :value="4"></el-option>
+            <el-option label="3星" :value="3"></el-option>
+            <el-option label="2星" :value="2"></el-option>
+            <el-option label="1星" :value="1"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item>
@@ -34,14 +34,14 @@
         <el-table-column prop="商品ID" label="商品ID" width="100"></el-table-column>
         <el-table-column prop="Product.名称" label="商品名称" min-width="150"></el-table-column>
         <el-table-column prop="Customer.姓名" label="客户姓名" width="120"></el-table-column>
-        <el-table-column prop="评分" label="评分" width="100" align="center">
+        <el-table-column prop="评分" label="评分" width="150" align="center">
           <template #default="scope">
             <el-rate 
-              v-model="scope.row.评分" 
+              :model-value="scope.row.评分" 
               disabled 
               show-score 
               text-color="#ff9900"
-              score-template="{value}"
+              :max="5"
             />
           </template>
         </el-table-column>
@@ -138,7 +138,7 @@ const total = ref(0)
 // 筛选表单
 const filterForm = reactive({
   商品ID: '',
-  评分: ''
+  评分: null
 })
 
 // 统计数据
@@ -168,12 +168,22 @@ const fetchReviews = async () => {
       params.评分 = filterForm.评分
     }
 
+    console.log('发送请求参数:', params)
     const response = await axios.get('http://localhost:3000/api/reviews', { params })
+    console.log('收到响应:', response.data)
     
-    reviews.value = response.data.data.map(review => ({
-      ...review,
-      deleting: false
-    }))
+    reviews.value = response.data.data.map(review => {
+      console.log('评价数据:', {
+        评价ID: review.评价ID,
+        评分: review.评分,
+        评分类型: typeof review.评分
+      })
+      return {
+        ...review,
+        评分: Number(review.评分), // 确保评分是数字类型
+        deleting: false
+      }
+    })
     total.value = response.data.pagination.total
     averageRating.value = response.data.averageRating || 0
     
@@ -217,19 +227,24 @@ const handleDelete = async (row) => {
 
     row.deleting = true
     
-    await axios.delete(`http://localhost:3000/api/reviews/${row.评价ID}`, {
-      data: { userRole: '管理' }
-    })
-    
-    ElMessage.success('评价删除成功')
-    await fetchReviews()
-  } catch (error) {
-    if (error !== 'cancel') {
+    try {
+      await axios.delete(`http://localhost:3000/api/reviews/${row.评价ID}`, {
+        data: { userRole: '管理' }
+      })
+      
+      ElMessage.success('评价删除成功')
+      await fetchReviews()
+    } catch (error) {
       console.error('删除评价失败:', error)
       ElMessage.error('删除评价失败: ' + (error.response?.data?.details || error.message))
+    } finally {
+      row.deleting = false
     }
-  } finally {
-    row.deleting = false
+  } catch (error) {
+    // 用户点击取消，不做任何处理
+    if (error !== 'cancel') {
+      console.error('未知错误:', error)
+    }
   }
 }
 
@@ -241,9 +256,8 @@ const handleSearch = () => {
 
 // 重置搜索
 const resetSearch = () => {
-  Object.keys(filterForm).forEach(key => {
-    filterForm[key] = ''
-  })
+  filterForm.商品ID = ''
+  filterForm.评分 = null
   handleSearch()
 }
 

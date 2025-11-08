@@ -111,7 +111,7 @@ const actions = {
     },
 
     // 添加商品到购物车
-    async addToCart({ commit, dispatch }, { 商品ID, 数量 = 1 }) {
+    async addToCart({ commit, dispatch }, { productId, quantity = 1 }) {
         commit('SET_LOADING', true)
         try {
             // 从localStorage获取用户信息
@@ -127,11 +127,16 @@ const actions = {
                 throw new Error('未找到客户ID，请先登录')
             }
 
+            console.log('添加到购物车:', { customerId, productId, quantity })
+
             const response = await axios.post('http://localhost:3000/api/cart', {
                 customerId,
-                productId: 商品ID,
-                quantity: 数量
+                productId,
+                quantity
             })
+
+            console.log('添加成功:', response.data)
+
             // 重新获取购物车列表以更新状态
             await dispatch('fetchCart')
             return response.data

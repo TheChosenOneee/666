@@ -123,13 +123,20 @@ class ReviewController {
     // 获取评价列表
     async getReviews(req, res) {
         try {
-            const { 商品ID, page = 1, limit = 10 } = req.query;
+            const { 商品ID, 评分, page = 1, limit = 10 } = req.query;
+
+            console.log('收到查询参数:', { 商品ID, 评分, page, limit });
 
             // 构建查询条件
             const whereClause = {};
             if (商品ID) {
                 whereClause.商品ID = 商品ID;
             }
+            if (评分) {
+                whereClause.评分 = parseInt(评分);
+            }
+
+            console.log('查询条件:', whereClause);
 
             // 计算分页
             const offset = (parseInt(page) - 1) * parseInt(limit);
