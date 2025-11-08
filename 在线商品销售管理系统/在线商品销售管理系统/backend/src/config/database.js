@@ -4,7 +4,7 @@ require('dotenv').config();
 const sequelize = new Sequelize({
     dialect: 'mssql',
     host: 'LENOVO',
-    database: 'SportingGoodsDB',
+    database: 'OnlineGoodsDB',
     username: 'sa',
     password: '123456',
     timezone: '+08:00', // 设置为中国时区

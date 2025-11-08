@@ -29,6 +29,10 @@
               <el-icon><User /></el-icon>
               <span>客户管理</span>
             </el-menu-item>
+            <el-menu-item index="/reviews">
+              <el-icon><ChatDotRound /></el-icon>
+              <span>评价管理</span>
+            </el-menu-item>
             <el-menu-item index="/stock-logs">
               <el-icon><Document /></el-icon>
               <span>库存日志</span>
@@ -142,6 +146,10 @@
           <el-menu-item index="/customers">
             <el-icon><User /></el-icon>
             <span>客户管理</span>
+          </el-menu-item>
+          <el-menu-item index="/reviews">
+            <el-icon><ChatDotRound /></el-icon>
+            <span>评价管理</span>
           </el-menu-item>
           <el-menu-item index="/stock-logs">
             <el-icon><Document /></el-icon>
@@ -262,7 +270,7 @@
 import { computed, ref, onMounted, watch, onBeforeUnmount } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useStore } from 'vuex'
-import { List, User, Goods, Document, ArrowDown, ShoppingCart, DataAnalysis, Menu } from '@element-plus/icons-vue'
+import { List, User, Goods, Document, ArrowDown, ShoppingCart, DataAnalysis, Menu, ChatDotRound } from '@element-plus/icons-vue'
 import { ElMessageBox } from 'element-plus'
 import ShoppingCartDrawer from './components/ShoppingCartDrawer.vue'
 

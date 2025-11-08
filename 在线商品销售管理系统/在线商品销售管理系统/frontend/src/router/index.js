@@ -11,6 +11,7 @@ const Customers = () => import(/* webpackChunkName: "admin" */ '../views/Custome
 const Products = () => import(/* webpackChunkName: "admin" */ '../views/Products.vue')
 const StockLogs = () => import(/* webpackChunkName: "admin" */ '../views/StockLogs.vue')
 const Dashboard = () => import(/* webpackChunkName: "admin" */ '../views/Dashboard.vue')
+const ReviewManagement = () => import(/* webpackChunkName: "admin" */ '../views/ReviewManagement.vue')
 
 const ShopView = () => import(/* webpackChunkName: "customer" */ '../views/ShopView.vue')
 const CustomerProfile = () => import(/* webpackChunkName: "customer" */ '../views/CustomerProfile.vue')
@@ -91,6 +92,12 @@ const routes = [
     path: '/stock-logs',
     name: 'StockLogs',
     component: StockLogs,
+    meta: { requiresAuth: true, requiresAdmin: true }
+  },
+  {
+    path: '/reviews',
+    name: 'ReviewManagement',
+    component: ReviewManagement,
     meta: { requiresAuth: true, requiresAdmin: true }
   }
 ]
